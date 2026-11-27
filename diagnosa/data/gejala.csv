@@ -1,0 +1,16 @@
+﻿kode_gejala,nama_gejala,deskripsi,kategori
+G01,Starter elektrik tidak berfungsi,"Saat tombol starter ditekan, starter tidak berputar",Starter
+G02,Starter berputar lemah,Starter berputar lambat atau terdengar lemah,Kelistrikan
+G03,Mesin sulit dihidupkan,Mesin memerlukan beberapa kali percobaan untuk hidup,Mesin
+G04,Mesin distarter tetapi tidak hidup,"Starter berputar, tetapi mesin tidak menyala",Pengapian/Bahan bakar
+G05,Lampu redup,Lampu terlihat lebih redup dari kondisi normal,Kelistrikan
+G06,Mesin mati mendadak,Mesin mati saat sedang digunakan,Mesin
+G07,Mesin brebet,Mesin tersendat saat berjalan atau akselerasi,Performa
+G08,Mesin kehilangan tenaga,Performa motor menurun saat digunakan,Performa
+G09,Mesin terlalu panas,Suhu mesin terasa/terindikasi lebih tinggi dari normal,Mesin
+G10,Suara mesin kasar,Mesin menghasilkan suara tidak normal,Mekanis
+G11,Konsumsi bahan bakar meningkat,Bahan bakar lebih cepat habis dari biasanya,Bahan bakar
+G12,Langsam tidak stabil,Putaran mesin saat idle naik turun atau mesin mati,Mesin
+G13,Baterai sering tekor,Baterai sering kehilangan daya atau perlu pengisian,Kelistrikan
+G14,Rem kurang pakem,Kemampuan pengereman terasa berkurang,Pengereman
+G15,Rantai berisik,Rantai menghasilkan suara tidak normal saat motor berjalan,Drivetrain

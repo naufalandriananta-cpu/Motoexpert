@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengujian MotoExpert</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="brand">MOTOEXPERT</div>
+        <h1>Pengujian Sistem</h1>
+        <p>Pengujian rule dan diagnosis pada knowledge base.</p>
+    </header>
+
+    <section class="panel">
+        <h2>Ringkasan Pengujian</h2>
+
+        <div class="test-summary">
+            <div class="summary-card">
+                <span>Total Pengujian</span>
+                <h3>{{ summary.total }}</h3>
+            </div>
+
+            <div class="summary-card">
+                <span>Kasus Lulus</span>
+                <h3 class="passed">{{ summary.passed }}</h3>
+            </div>
+
+            <div class="summary-card">
+                <span>Kasus Gagal</span>
+                <h3 class="failed">{{ summary.failed }}</h3>
+            </div>
+
+            <div class="summary-card">
+                <span>Persentase</span>
+                <h3>{{ summary.accuracy|floatformat:2 }}%</h3>
+            </div>
+        </div>
+
+        <div class="progress-container">
+    <div class="progress-bar" 
+         style="--progress: {{ summary.accuracy }}%;">
+    </div>
+</div>
+
+        <p>
+            Persentase keberhasilan dihitung berdasarkan jumlah kasus
+            yang menghasilkan rule dan diagnosis sesuai harapan.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>Detail Kasus Pengujian</h2>
+
+        <div class="table-wrapper">
+            <table class="test-table">
+                <thead>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Input Gejala</th>
+                        <th>Rule Harapan</th>
+                        <th>Rule Hasil</th>
+                        <th>Diagnosis Harapan</th>
+                        <th>Diagnosis Hasil</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in test_results %}
+                    <tr>
+                        <td>{{ item.kode_test }}</td>
+                        <td>{{ item.gejala_input|join:", " }}</td>
+                        <td>{{ item.rule_expected }}</td>
+                        <td>{{ item.rule_found|join:", " }}</td>
+                        <td>{{ item.diagnosis_expected }}</td>
+                        <td>{{ item.diagnosis_found|join:", " }}</td>
+                        <td>
+                            {% if item.status == "LULUS" %}
+                                <span class="status-pass">LULUS</span>
+                            {% else %}
+                                <span class="status-fail">GAGAL</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="navigation">
+        <a href="/" class="back-link">Kembali ke Diagnosis</a>
+    </div>
+
+    <footer>
+        MotoExpert — Rule-Based Expert System
+        <p>Forward Chaining</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

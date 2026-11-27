@@ -1,0 +1,11 @@
+﻿kode_diagnosis,nama_diagnosis,deskripsi
+D01,Aki lemah atau tekor,Baterai tidak cukup kuat menyuplai kebutuhan listrik
+D02,Gangguan sistem starter,Dugaan gangguan pada rangkaian starter elektrik
+D03,Gangguan sistem pengapian,"Dugaan gangguan pada busi, koil, atau komponen pengapian"
+D04,Gangguan suplai bahan bakar,Dugaan gangguan aliran atau penyediaan bahan bakar
+D05,Gangguan sistem udara,Dugaan hambatan atau gangguan pada aliran udara mesin
+D06,Gangguan sistem pendinginan,Dugaan gangguan pada pengendalian suhu mesin
+D07,Gangguan mekanis mesin,Dugaan masalah komponen mekanis atau kompresi
+D08,Gangguan sistem idle,Dugaan gangguan kestabilan putaran mesin saat idle
+D09,Gangguan sistem pengereman,Dugaan masalah pada komponen atau fungsi pengereman
+D10,Gangguan rantai dan drivetrain,Dugaan gangguan pada rantai atau komponen penggerak

@@ -1,0 +1,115 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoExpert</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="brand">MOTOEXPERT</div>
+        <h1>Sistem Pakar Diagnosa Motor</h1>
+        <p>Identifikasi kemungkinan kerusakan sepeda motor berdasarkan gejala.</p>
+    </header>
+
+    <section class="panel">
+        <h2>Identifikasi Gejala</h2>
+        <p>Pilih gejala yang terjadi pada sepeda motor Anda.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="symptom-list">
+                {% for item in gejala %}
+                <label class="symptom">
+                    <input
+                        type="checkbox"
+                        name="gejala"
+                        value="{{ item.kode_gejala }}"
+                        {% if item.kode_gejala in selected_codes %}
+                        checked
+                        {% endif %}
+                    >
+
+                    <div class="symptom-text">
+                        <span class="code">{{ item.kode_gejala }}</span>
+                        <span>{{ item.nama_gejala }}</span>
+                    </div>
+                </label>
+                {% endfor %}
+            </div>
+
+            <button type="submit">Mulai Diagnosa</button>
+        </form>
+    </section>
+
+    {% if results %}
+    <section class="panel">
+        <h2>Hasil Diagnosa</h2>
+
+        <p class="result-intro">
+            Sistem menemukan kecocokan berdasarkan aturan yang tersedia.
+        </p>
+
+        {% for result in results %}
+        <div class="result-card">
+            <div class="rule-badge">{{ result.kode_rule }}</div>
+
+            <h3>{{ result.nama_diagnosis }}</h3>
+
+            <p>{{ result.deskripsi }}</p>
+
+            <div class="detail">
+                <strong>Aturan yang cocok:</strong>
+                {{ result.kode_rule }}
+            </div>
+
+            <div class="detail">
+                <strong>Gejala pemicu:</strong>
+                {{ result.gejala_required|join:", " }}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="warning">
+            Hasil merupakan diagnosis awal berdasarkan aturan sistem
+            dan bukan pengganti pemeriksaan mekanik secara langsung.
+        </div>
+
+    </section>
+
+    {% elif selected_codes %}
+    <section class="panel">
+        <h2>Diagnosis Belum Ditemukan</h2>
+        <p>
+            Gejala yang dipilih belum cocok dengan aturan yang tersedia
+            pada knowledge base MotoExpert.
+        </p>
+        <p>
+            Silakan periksa gejala atau lakukan pemeriksaan mekanik.
+        </p>
+    </section>
+    {% endif %}
+
+    <div class="navigation">
+        <a href="/pengujian/" class="back-link">
+            Lihat Pengujian Sistem
+        </a>
+    </div>
+
+    <footer>
+        <p>MotoExpert &mdash; Rule-Based Expert System</p>
+        <p>Metode Inferensi: Forward Chaining</p>
+        <p class="footer-copy">&copy; 2026 MotoExpert</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

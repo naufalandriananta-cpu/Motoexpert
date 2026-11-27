@@ -1,0 +1,16 @@
+﻿kode_rule,gejala_required,kode_diagnosis,catatan
+R01,G02;G05,D01,Aki lemah/tekor
+R02,G13;G05,D01,Aki lemah/tekor
+R03,G01;G03,D02,Sistem starter
+R04,G04;G06,D03,Sistem pengapian
+R05,G04;G07,D03,Sistem pengapian
+R06,G03;G11,D04,Suplai bahan bakar
+R07,G07;G11,D04,Suplai bahan bakar
+R08,G08;G11,D05,Sistem udara
+R09,G08;G09,D06,Sistem pendinginan (perlu disesuaikan jenis motor)
+R10,G09;G10,D07,Mekanis mesin/overheating
+R11,G10;G08,D07,Mekanis mesin
+R12,G12;G07,D08,Sistem idle
+R13,G12;G03,D08,Sistem idle
+R14,G14,D09,Sistem pengereman
+R15,G15,D10,Rantai/drivetrain

@@ -1,0 +1,16 @@
+﻿kode_test,gejala_input,rule_expected,diagnosis_expected,expected_label
+TC01,G02;G05,R01,D01,Aki lemah/tekor
+TC02,G13;G05,R02,D01,Aki lemah/tekor
+TC03,G01;G03,R03,D02,Sistem starter
+TC04,G04;G06,R04,D03,Sistem pengapian
+TC05,G04;G07,R05,D03,Sistem pengapian
+TC06,G03;G11,R06,D04,Suplai bahan bakar
+TC07,G07;G11,R07,D04,Suplai bahan bakar
+TC08,G08;G11,R08,D05,Sistem udara
+TC09,G08;G09,R09,D06,Sistem pendinginan
+TC10,G09;G10,R10,D07,Mekanis mesin/overheating
+TC11,G10;G08,R11,D07,Mekanis mesin
+TC12,G12;G07,R12,D08,Sistem idle
+TC13,G12;G03,R13,D08,Sistem idle
+TC14,G14,R14,D09,Sistem pengereman
+TC15,G15,R15,D10,Rantai/drivetrain
