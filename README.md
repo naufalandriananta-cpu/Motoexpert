@@ -2,6 +2,9 @@
 
 ## 1. Identitas Proyek
 
+- **Nama:** Naufal Adriananta Halim
+- **NIM:** 253307058
+- **kelas:** 3B
 - **Nama Proyek:** MotoExpert
 - **Jenis Proyek:** Sistem Pakar Berbasis Web
 - **Mata Kuliah:** Sistem Cerdas
